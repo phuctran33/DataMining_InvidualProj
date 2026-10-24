@@ -1,0 +1,8 @@
+# Install when starting part (b); add this file to the CI install step then.
+-r requirements.txt
+nltk==3.9.1
+wordcloud==1.9.4
+tokenizers==0.21.1
+gensim==4.4.0
+# Sentence Transformer is an advanced extension. Pin its dependencies after
+# choosing the model and CPU/GPU environment; do not add fabricated results.

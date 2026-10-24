@@ -1,0 +1,28 @@
+# Python / local environment
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Data and generated outputs
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+outputs/figures/*
+!outputs/figures/.gitkeep
+outputs/tables/*
+!outputs/tables/.gitkeep
+book/_build/
+book/.jupyter_cache/
+
+# Credentials and editor files
+.env
+.env.*
+!.env.example
+kaggle.json
+.kaggle/
+.DS_Store
+Thumbs.db
+.idea/
