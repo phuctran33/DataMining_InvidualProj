@@ -2,46 +2,61 @@
 
 | Thông tin | Nội dung |
 | --- | --- |
-| Họ tên | TODO |
-| MSSV | TODO |
-| Lớp | TODO |
+| Họ tên | Trần Thiên Phúc |
+| MSSV | 24127506 |
 | GitHub repository | [phuctran33/DataMining_InvidualProj](https://github.com/phuctran33/DataMining_InvidualProj) |
-| Jupyter Book / GitHub Pages | TODO: cập nhật sau khi deploy |
+| Địa chỉ Jupyter Book sau khi bật Pages | [phuctran33.github.io/DataMining_InvidualProj](https://phuctran33.github.io/DataMining_InvidualProj/) |
 | Phần (a) | Dữ liệu bảng — Video Game Sales with Ratings |
-| Phần (b) | Văn bản — TODO: chọn dataset ≥ 10.000 mẫu, ≥ 2 nhãn |
+| Phần (b) | Văn bản — AG News, 14.000 mẫu và 4 nhãn |
 
 Đề bài: [Tiền xử lý dữ liệu — HCMUS](https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/).
 Sản phẩm nộp là **một link Jupyter Book trên GitHub Pages**, từ repository cá nhân
 chứa cả code và nguồn book. Cả phần (a) và phần (b) đều bắt buộc.
 
-**Trạng thái:** bộ khung để bắt đầu làm. Notebook 00 tải và kiểm tra dữ liệu;
-notebook 01 có các bước khảo sát ban đầu. Các bảng rỗng và ô TODO là phần cần tự
-triển khai, chạy thí nghiệm và phân tích, không phải kết quả đã hoàn thành.
+**Trạng thái:** Phần bảng có [EDA](book/01_EDA_tabular.ipynb),
+[tiền xử lý](book/02_preprocessing_tabular.ipynb),
+[chọn và đánh giá đặc trưng](book/03_feature_selection_tabular.ipynb)
+và [thảo luận kết quả](book/report.md) bằng tiếng Việt.
+Bài toán hồi cứu phân loại Genre dùng 5-fold CV theo nhóm tên game và một tập test riêng.
+Phần văn bản dùng AG News và có [EDA](book/04_EDA_text.ipynb),
+[tiền xử lý và vector hóa](book/06_text_preprocessing.ipynb) cùng
+[thảo luận](book/report.md). Thực nghiệm dùng 12.000 tin train và 2.000 tin test,
+cân bằng bốn chủ đề sau khi lọc dữ liệu trùng.
 
 ## Cấu trúc
 
 ```text
 dm_invi_proj/
 ├── README.md
-├── requirements.txt                 # môi trường chính, Python 3.11
-├── requirements-text.txt            # thư viện bổ sung khi bắt đầu phần văn bản
+├── requirements.txt                 # thư viện phần bảng, Python 3.11
+├── requirements-text.txt            # môi trường đầy đủ cho cả hai phần
 ├── .github/workflows/book.yml       # build, chạy notebook và deploy Pages
 ├── book/
 │   ├── _config.yml                  # Jupyter Book v1, thực thi notebook khi build
 │   ├── _toc.yml
 │   ├── index.md
-│   ├── references.md
-│   └── notebooks/
-│       ├── 00_data_preparation.ipynb
-│       ├── 01_EDA_tabular.ipynb
-│       ├── 02_preprocessing_tabular.ipynb
-│       ├── 03_feature_selection_tabular.ipynb
-│       ├── 04_EDA_text.ipynb
-│       ├── 05_preprocessing_text.ipynb
-│       └── 06_discussion.ipynb
+│   ├── 00_data_preparation.ipynb
+│   ├── 01_EDA_tabular.ipynb
+│   ├── 02_preprocessing_tabular.ipynb
+│   ├── 03_feature_selection_tabular.ipynb
+│   ├── 04_EDA_text.ipynb
+│   ├── 06_text_preprocessing.ipynb
+│   ├── report.md
+│   └── references.md
 ├── src/                             # helper Python dùng lại từ notebook
 │   ├── paths.py
-│   └── data.py
+│   ├── data.py
+│   ├── eda.py                       # thống kê, normality và correlation
+│   ├── mcar.py                      # Little's test bằng ML–EM, có diagnostics
+│   ├── tabular.py                   # bài toán Genre, group split và encoding
+│   ├── preprocessing.py             # so sánh các kỹ thuật tiền xử lý
+│   ├── feature_selection.py         # xếp hạng biến, CV và tái cân bằng
+│   ├── text_data.py                 # tải AG News, lọc trùng và lấy mẫu
+│   ├── text_preprocessing.py        # chuẩn hóa và tách từ
+│   └── text_experiments.py          # tokenization, CV và vector hóa
+├── tests/
+│   ├── test_*.py                    # kiểm chứng thống kê và tiền xử lý
+│   └── fixtures/                    # airquality nhỏ để đối chiếu kết quả công bố
 ├── data/
 │   ├── raw/                         # CSV gốc; bỏ qua trong Git
 │   └── processed/                   # dữ liệu đã xử lý; bỏ qua trong Git
@@ -51,7 +66,10 @@ dm_invi_proj/
 ├── docs/
 │   ├── requirements-checklist.md
 │   └── dataset-notes.md
-└── scripts/check_template.py        # kiểm tra notebook và mục lục
+└── scripts/
+    ├── check_template.py            # kiểm tra notebook và mục lục
+    ├── check_built_book.py          # kiểm tra liên kết và hình đã build
+    └── run_eda.py                   # chạy EDA và lưu outputs để đọc trong IDE
 ```
 
 ## Cài môi trường trên Windows / PowerShell
@@ -65,7 +83,7 @@ chuẩn bị trong lần setup này):
 
 ```powershell
 & "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe" -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-text.txt
 .\.venv\Scripts\python.exe -m ipykernel install --sys-prefix --name python3 --display-name "Data Mining (.venv)"
 ```
 
@@ -74,14 +92,11 @@ Giữ phiên bản trong requirements để các lệnh build dưới đây tư�
 Trên máy Windows khác, có thể thay dòng tạo môi trường bằng
 `py -3.11 -m venv .venv` nếu Python Launcher đã nhận Python 3.11.
 
-Khi bắt đầu phần văn bản:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-text.txt
-```
-
-Sau đó bổ sung bước cài thư viện văn bản này vào workflow, và đặt code tải dataset,
-NLTK resources hoặc model cần thiết vào notebook chuẩn bị dữ liệu/helper.
+File `requirements-text.txt` bao gồm môi trường bảng và PyTorch CPU để học
+Word2Vec và chạy Sentence Transformer. Lần cài đầu cần tải wheel CPU.
+Lần chạy đầu phần văn bản tự tải AG News, WordNet và MiniLM đã ghim vào
+`data/raw/`. Riêng phép so MiniLM và TF-IDF dùng cùng 4.000 tin train và
+1.000 tin test để giới hạn thời gian CPU.
 
 ## Chuẩn bị dữ liệu
 
@@ -111,47 +126,75 @@ User_Score, Developer và Rating thiếu hơn 5%. Helper kiểm tra lại điề
 lần chạy; không coi số liệu ghi trong README là kết quả thay cho notebook.
 Xem [ghi chú dataset](docs/dataset-notes.md) về `tbd`, đơn vị doanh số và leakage.
 
+### AG News
+
+[Dataset card AG News](https://huggingface.co/datasets/fancyzhx/ag_news) công bố
+120.000 dòng train và 7.600 dòng test với bốn nhãn. Chương 00 kiểm tra dữ liệu
+sau khi tải và cách lấy 14.000 mẫu. Chương 04 lưu audit, SHA-256 và chỉ mục gốc
+của mẫu vào `outputs/tables/text_*`. Chương 06 lưu các bảng so sánh và hình
+trong `outputs/figures/text_*`. Raw Parquet và WordNet nằm ngoài Git.
+
 ## Làm việc và build book
 
 ```powershell
 .\.venv\Scripts\jupyter-lab.exe
 ```
 
-Chọn kernel **Data Mining (.venv)** và làm theo thứ tự notebook 00 → 06.
-Mỗi notebook tự đọc dữ liệu và khai báo biến của mình. Các hàm dùng lại đặt trong
-`src/`; các chương phân tích và báo cáo vẫn là notebook.
+Chọn kernel **Data Mining (.venv)**. Đọc các chương 00–06 theo mục lục.
+Có thể chạy **Run All** riêng từng chương. Các notebook tự đọc dữ liệu và tái tạo
+thiết kế thí nghiệm. Kết quả chương 02 và 03 được xuất vào
+`outputs/tables/preprocessing_*`, `outputs/tables/features_*` và các file tương ứng
+trong `outputs/figures/`. File `features_split_membership.csv` ghi nhóm, tập và fold
+theo chỉ mục dòng CSV. Hai chương có thể mất vài phút do kNN imputation, MICE và CV.
+
+Chạy riêng EDA và lưu outputs vào notebook để đọc trong IDE:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_eda.py
+```
+
+Kiểm chứng thuật toán trước khi đọc kết luận:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Little's test tự cài bằng NumPy/SciPy, đối chiếu dataset `airquality` với kết quả
+`naniar::mcar_test`, thêm nghiệm giải tích hai biến, bất biến đổi đơn vị và đầu vào
+không hợp lệ. Không cần thêm thư viện ngoài requirements hiện có cho EDA.
+Xem [báo cáo triển khai](docs/eda-implementation-report.md) và
+[hướng dẫn đọc code](docs/eda-reading-guide.md).
+Các nhận xét đã được rà toàn bộ theo thứ tự bằng chứng; xem
+[báo cáo rà soát lập luận](docs/eda-review-notes.md) để biết nhận định nào được bỏ,
+viết lại hoặc bổ sung phép đối chiếu và những gì vẫn chưa được chứng minh.
+
+Các bảng/hình sinh ra nằm tại `outputs/tables/eda_*`, `outputs/figures/eda_*` và trong
+notebook đã chạy. `eda_audit.json` ghi hash raw trước/sau, kích thước và kết quả chính.
+Giá trị p bằng 0 do underflow được chú thích; không diễn giải là xác suất bằng 0.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/check_template.py
 .\.venv\Scripts\jupyter-book.exe build book --all --warningiserror
+.\.venv\Scripts\python.exe scripts/check_built_book.py
 .\.venv\Scripts\python.exe -m http.server 8000 --directory book/_build/html
 ```
 
-Mở `http://localhost:8000`. Build thực thi lại notebook, không cho phép bỏ qua lỗi
-runtime. Dừng server bằng Ctrl+C. Trên Linux/macOS dùng `python`, `jupyter-book`
-và `jupyter-lab` trong môi trường đã kích hoạt.
+Mở `http://localhost:8000`. Build thực thi lại notebook và dừng khi có lỗi.
+Dừng server bằng Ctrl+C. Trên Linux x86-64 dùng `python`, `jupyter-book` và
+`jupyter-lab` trong môi trường đã kích hoạt. File requirements dùng wheel
+PyTorch CPU của Windows/Linux x86-64.
 
-## Sau khi tạo GitHub repository
+## Xuất bản và nộp bài
 
-Tạo **repo public rỗng** (chưa thêm README hoặc .gitignore trên GitHub). Điền URL
-thực tế vào lệnh bên dưới. Chỉ cần làm sau khi bạn đã tạo repo:
+Repository cá nhân đã được tạo. Trong **Settings → Pages → Build and deployment**,
+chọn nguồn **GitHub Actions**. Workflow kiểm tra notebook, chạy tests và build
+HTML. Khi chạy trên nhánh `main`, workflow dùng chính bản HTML đó để deploy.
+Nếu Pages được bật sau lần chạy đầu, chạy lại workflow **Build Jupyter Book**
+trên `main`.
 
-```powershell
-git init -b main
-git add .
-git commit -m "Set up preprocessing project and Jupyter Book template"
-git remote add origin https://github.com/phuctran33/DataMining_InvidualProj.git
-git push -u origin main
-```
-
-Trong GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-Workflow build trên pull request; push vào `main` sẽ build và deploy Pages.
-Nếu lần chạy đầu chưa bật Pages, bật xong rồi chạy lại workflow trong tab Actions.
-Địa chỉ thường là `https://YOUR_USERNAME.github.io/YOUR_REPO/`.
-Cập nhật README bằng link thật và duy trì lịch sử commit qua từng phần đồ án.
-
-Trước khi nộp: hoàn thiện [checklist](docs/requirements-checklist.md), tìm các TODO
-còn lại, build lại từ đầu, kiểm tra book đã xuất bản và nộp link Pages trên Moodle.
+Sau khi deploy, mở link Pages và kiểm tra các chương 00–06 cùng trang báo cáo.
+Nộp một link Pages trên Moodle và giữ link hoạt động đến hết kỳ chấm.
+Xem [checklist](docs/requirements-checklist.md) để theo dõi xác minh và xuất bản.
 
 ## Tài nguyên ngoài
 
@@ -159,5 +202,5 @@ còn lại, build lại từ đầu, kiểm tra book đã xuất bản và nộp
 - [Dataset bảng](https://www.kaggle.com/datasets/rush4ratio/video-game-sales-with-ratings)
 - [Jupyter Book v1](https://jupyter-book.readthedocs.io/v1/intro.html)
 - [Hướng dẫn GitHub Pages cho book](https://jupyter-book.readthedocs.io/v1/publish/gh-pages.html)
-- Dataset văn bản: TODO
-- Các nguồn công thức/code: bổ sung tại `book/references.md`.
+- [AG News — Hugging Face](https://huggingface.co/datasets/fancyzhx/ag_news)
+- [Tài liệu tham khảo và ghi nhận hỗ trợ](book/references.md).

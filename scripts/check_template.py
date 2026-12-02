@@ -24,7 +24,7 @@ def check_toc(node):
 
 
 def main():
-    notebooks = sorted((ROOT / "book" / "notebooks").glob("*.ipynb"))
+    notebooks = sorted((ROOT / "book").glob("*.ipynb"))
     if not notebooks:
         raise RuntimeError("No notebooks found")
     for path in notebooks:
@@ -35,7 +35,7 @@ def main():
                 ast.parse(cell.source, filename=f"{path.name}:cell{i}")
         print(f"OK {path.name}: {len(notebook.cells)} cells")
     check_toc(yaml.safe_load((ROOT / "book" / "_toc.yml").read_text(encoding="utf-8")))
-    print("OK TOC. TODO sections still need implementation and analysis.")
+    print("OK TOC.")
 
 
 if __name__ == "__main__":

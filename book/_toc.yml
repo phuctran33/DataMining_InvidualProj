@@ -3,17 +3,17 @@ root: index
 parts:
   - caption: "Dữ liệu và thiết kế"
     chapters:
-      - file: notebooks/00_data_preparation
+      - file: 00_data_preparation
   - caption: "Phần (a) — Dữ liệu bảng"
     chapters:
-      - file: notebooks/01_EDA_tabular
-      - file: notebooks/02_preprocessing_tabular
-      - file: notebooks/03_feature_selection_tabular
+      - file: 01_EDA_tabular
+      - file: 02_preprocessing_tabular
+      - file: 03_feature_selection_tabular
   - caption: "Phần (b) — Dữ liệu văn bản"
     chapters:
-      - file: notebooks/04_EDA_text
-      - file: notebooks/05_preprocessing_text
+      - file: 04_EDA_text
+      - file: 06_text_preprocessing
   - caption: "Tổng hợp"
     chapters:
-      - file: notebooks/06_discussion
+      - file: report
       - file: references

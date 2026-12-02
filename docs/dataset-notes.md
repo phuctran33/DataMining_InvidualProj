@@ -34,18 +34,14 @@ chuyển kiểu để biết số giá trị bị chuyển thành thiếu. Khôn
 
 ## Chọn nhãn trước các thí nghiệm có giám sát
 
-Chưa chốt bài toán. Hai phương án để cân nhắc:
+Chọn phân loại hồi cứu `Genre` trên game đã phát hành. Chương 00 nêu các cột
+đầu vào, cách xử lý dòng thiếu nhãn và cách chia theo nhóm tên game. Dùng F1-macro
+để mỗi thể loại có cùng trọng số. `Name` chỉ dùng để tạo nhóm.
 
-1. Phân loại `Genre`: bỏ cột nhãn khỏi X, loại các dòng không có nhãn có giải thích,
-   dùng F1-macro cho nhiều lớp. Kiểm tra game cùng tên giữa các platform và dùng
-   cách chia có nhóm nếu mục tiêu là đánh giá trên game chưa từng thấy.
-2. Phân loại mức bán chạy: định nghĩa ngưỡng `Global_Sales` có cơ sở, tạo nhãn,
-   **loại Global_Sales và toàn bộ doanh số khu vực khỏi X** vì chúng cấu thành nhãn.
-   Điểm review không chắc có sẵn trước phát hành; giới hạn phát biểu dự báo tương ứng.
-
-Global_Sales gần bằng tổng doanh số khu vực do cách định nghĩa và làm tròn. Nếu
-dùng các cột này đồng thời, kiểm tra tương quan/VIF và giải thích quan hệ cấu thành.
-Không đưa `Name` vào mô hình chỉ để nhận diện bản ghi mà không có lý giải.
+EDA đo `Global_Sales` gần với tổng bốn vùng về sai lệch tuyệt đối và ghi rõ có
+trường hợp sai lệch tương đối lớn. Bỏ cột toàn cầu khỏi mô hình vì thông tin
+chồng lấp. Chương 02 đo VIF của các ma trận đầu vào sau mã hóa. Chương 03
+dùng các cột doanh số khu vực và review như dữ liệu sau phát hành.
 
 ## Nguyên tắc so sánh
 
@@ -67,7 +63,12 @@ Không đưa `Name` vào mô hình chỉ để nhận diện bản ghi mà khôn
 
 ## Phần (b): văn bản
 
-TODO: chọn dataset công khai trên Kaggle/Hugging Face có ≥ 10.000 mẫu và ≥ 2 nhãn.
-Tải, kiểm tra số mẫu và nhãn, thống kê trùng lặp rồi đặt cách chia train/test trước
-khi học vocabulary, BPE, Word2Vec hay chọn tham số. Không dùng tên game ngắn trong
-CSV thay cho corpus văn bản mà chưa chứng minh đáp ứng mục tiêu phân tích của đề.
+Dùng [AG News](https://huggingface.co/datasets/fancyzhx/ag_news) với bốn chủ đề.
+Chương 00 ghi số dòng nguồn, số dòng lọc và cách lấy mẫu từ split chính thức.
+Chọn 3.000 tin train và 500 tin test mỗi lớp với seed 42. Lọc khóa văn bản trùng
+sau chuẩn hóa và loại khóa test đã xuất hiện trong nguồn train. Các bài gần
+trùng theo ý nghĩa hoặc cùng tường thuật một sự kiện vẫn có thể còn.
+
+Phần 04 làm EDA trên train. Phần 06 học vocabulary, BPE, IDF và Word2Vec từ train.
+Các mô hình dùng CV học tham số trong từng train fold. Phép so sánh nâng cao
+chạy TF-IDF và MiniLM trên cùng một mẫu con cân bằng, giữ split train/test.

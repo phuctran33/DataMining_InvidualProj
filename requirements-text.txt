@@ -1,8 +1,10 @@
-# Install when starting part (b); add this file to the CI install step then.
+# Python 3.11 environment for both parts of the book.
 -r requirements.txt
 nltk==3.9.1
 wordcloud==1.9.4
 tokenizers==0.21.1
-gensim==4.4.0
-# Sentence Transformer is an advanced extension. Pin its dependencies after
-# choosing the model and CPU/GPU environment; do not add fabricated results.
+pyarrow==19.0.1
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu
+transformers==4.51.3
+sentence-transformers==4.1.0
