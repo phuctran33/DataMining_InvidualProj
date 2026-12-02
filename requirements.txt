@@ -1,4 +1,5 @@
 # Python 3.11. Jupyter Book v1 uses book/_config.yml and book/_toc.yml.
+# Tabular dependencies. Little's test uses NumPy and SciPy.
 jupyter-book==1.0.4.post1
 jupyterlab==4.3.6
 ipykernel==6.29.5
@@ -10,6 +11,8 @@ scipy==1.15.2
 matplotlib==3.10.1
 seaborn==0.13.2
 scikit-learn==1.6.1
+imbalanced-learn==0.13.0
+threadpoolctl==3.7.0
 statsmodels==0.14.4
 missingno==0.5.2
 PyYAML==6.0.2

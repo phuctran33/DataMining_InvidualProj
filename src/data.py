@@ -59,7 +59,12 @@ def ensure_video_game_data(archive_path: Path | None = None) -> Path:
 
 
 def load_video_games(path: Path | None = None) -> pd.DataFrame:
-    """Create an analysis copy; 'tbd' in User_Score becomes a missing value."""
+    """Đọc CSV và thử chuyển các thuộc tính số theo schema.
+
+    Cùng quy tắc pd.to_numeric(errors='coerce') áp dụng cho mọi cột số.
+    Hàm không dò hoặc thay riêng một token cụ thể. Giá trị không parse được
+    trở thành NaN; notebook EDA kiểm toán các token trước khi chấp nhận bản này.
+    """
     frame = pd.read_csv(path if path is not None else ensure_video_game_data())
     missing_columns = set(NUMERIC_COLUMNS + CATEGORICAL_COLUMNS) - set(frame.columns)
     if missing_columns:
@@ -93,7 +98,7 @@ def write_manifest(path: Path, frame: pd.DataFrame) -> Path:
         "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         **validate_tabular_requirements(frame),
         "missing_fraction_analysis_copy": frame.isna().mean().to_dict(),
-        "note": "User_Score tbd converted to NaN in memory; raw CSV unchanged.",
+        "note": "Numeric parsing uses to_numeric(errors='coerce'); inspect the EDA conversion audit. Raw CSV unchanged.",
     }
     destination = RAW_DIR / "video_games_manifest.json"
     destination.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
