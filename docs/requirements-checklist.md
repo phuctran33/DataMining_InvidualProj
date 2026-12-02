@@ -18,7 +18,7 @@ Nguồn: https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessi
 - [x] Các score và p-value dùng trong lập luận truy được từ biến Python và output hoặc bảng CSV do notebook sinh.
 - [x] Báo cáo tổng hợp so sánh, thảo luận và nêu hạn chế dựa trên số liệu của hai phần.
 - [x] Tài liệu tham khảo và ghi nhận hỗ trợ trong book.
-- [ ] Kiểm chứng build từ môi trường mới và dữ liệu tự tải.
+- [x] Kiểm chứng từ bản sao nguồn và môi trường Python 3.11 tách riêng trên Windows x64 ngày 02/12/2026. Tải lại dữ liệu và tài nguyên bằng helper. 12 tests đạt, 6 notebook chạy từ đầu, 9 trang HTML qua kiểm tra liên kết và hình. Kết quả chính đối chiếu khớp với báo cáo.
 - [ ] Đưa lịch sử commit chứa hai phần lên repository cá nhân.
 - [ ] Bật GitHub Pages và xác nhận địa chỉ công khai phục vụ cả hai phần.
 - [ ] Sinh viên đọc, chạy lại phần cần ôn và tự trình bày khi vấn đáp.
