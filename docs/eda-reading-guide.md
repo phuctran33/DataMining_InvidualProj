@@ -52,5 +52,5 @@ Mục 5.4 có kết quả airquality chạy ngay trong notebook để đối chi
 - Outputs hiện trực tiếp trong notebook đã chạy; HTML ở `book/_build/html/01_EDA_tabular.html`.
 - `outputs/tables/eda_*.csv`: bảng số; `eda_audit.json`: hash và thông số chính.
 - `outputs/figures/eda_*.png`: hình gốc có thể xuất/chia sẻ.
-- Chỉ dấu đã chạy/đã build không chứng minh toàn bộ đồ án đã đạt đủ rubric:
-  Module 2, chọn đặc trưng và phần văn bản còn cần làm.
+- Chương 02 dùng các phát hiện EDA để thử điền khuyết, ngoại lai, scale và encoding.
+  Chương 03 trình bày chọn đặc trưng. Phần văn bản nằm ở chương 04 và 06.

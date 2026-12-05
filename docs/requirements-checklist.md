@@ -19,8 +19,9 @@ Nguồn: https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessi
 - [x] Báo cáo tổng hợp so sánh, thảo luận và nêu hạn chế dựa trên số liệu của hai phần.
 - [x] Tài liệu tham khảo và ghi nhận hỗ trợ trong book.
 - [x] Kiểm chứng từ bản sao nguồn và môi trường Python 3.11 tách riêng trên Windows x64 ngày 02/12/2026. Tải lại dữ liệu và tài nguyên bằng helper. 12 tests đạt, 6 notebook chạy từ đầu, 9 trang HTML qua kiểm tra liên kết và hình. Kết quả chính đối chiếu khớp với báo cáo.
-- [ ] Đưa lịch sử commit chứa hai phần lên repository cá nhân.
-- [ ] Bật GitHub Pages và xác nhận địa chỉ công khai phục vụ cả hai phần.
+- [x] Rà lại nội dung ngày 05/12/2026. Chạy lại 6 notebook, 12 tests và kiểm tra 9 trang HTML. 93 bảng đối chiếu khớp với lần chạy trước sau khi bỏ cột thời gian và loại các bảng nhật ký nguồn. Phép so sánh scaler mới ở chương 02 có đủ 20 lượt fit.
+- [x] Đưa lịch sử commit chứa hai phần lên repository cá nhân.
+- [x] [GitHub Pages](https://phuctran33.github.io/DataMining_InvidualProj/) đã xuất bản cả hai phần. Đã mở cả 9 trang công khai của bản deploy ngày 05/12/2026.
 - [ ] Sinh viên đọc, chạy lại phần cần ôn và tự trình bày khi vấn đáp.
 - [ ] Nộp một link Pages trên Moodle đúng hạn.
 
@@ -45,6 +46,7 @@ Nguồn: https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessi
 - [x] LOF n_neighbors ∈ {10,20,50}, kiểm tra điểm trùng, DBSCAN và lý giải siêu tham số.
 - [x] Tỉ lệ outlier từng phương pháp, Jaccard, KS trước/sau và giới hạn p-value.
 - [x] Min-Max, Z-score, Robust, Quantile uniform và violin plot từng cột.
+- [x] So sánh bốn scaler bằng F1-macro trên cùng 5 Group CV folds và báo số vòng tối ưu.
 - [x] Brown–Forsythe (Levene dùng median) theo Genre và giải thích cách chọn nhóm.
 - [x] One-Hot, Ordinal, Target Encoding dùng group CV, Binary cho cột > 20 giá trị, Frequency.
 - [x] VIF cho từng cách encoding, xử lý hằng số/phụ thuộc tuyến tính.

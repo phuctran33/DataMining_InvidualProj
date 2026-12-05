@@ -30,7 +30,7 @@ def links(text):
 
 
 def social(text):
-    return SOCIAL.sub(lambda m: " " + m.group()[1:] if m.group().startswith("#") else " ", text)
+    return SOCIAL.sub(" ", text)
 
 
 def special(text, keep_digits=True):

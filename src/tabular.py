@@ -44,15 +44,17 @@ def genre_task(frame=None):
     return x, y, groups, development, test
 
 
-def logistic():
-    return LogisticRegression(C=1, max_iter=1000, random_state=SEED)
+def logistic(max_iter=1000, solver="lbfgs"):
+    return LogisticRegression(C=1, max_iter=max_iter, solver=solver, random_state=SEED)
 
 
-def numeric_matrices(train, other):
+def numeric_matrices(train, other, scaler=None):
     imputer = SimpleImputer(strategy="median")
     a = imputer.fit_transform(train[NUMERIC])
     b = imputer.transform(other[NUMERIC])
-    scaler = StandardScaler().fit(a)
+    if scaler is None:
+        scaler = StandardScaler()
+    scaler.fit(a)
     return (
         pd.DataFrame(scaler.transform(a), index=train.index, columns=NUMERIC),
         pd.DataFrame(scaler.transform(b), index=other.index, columns=NUMERIC),

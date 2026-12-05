@@ -6,9 +6,9 @@
 - File: `Video_Games_Sales_as_at_22_Dec_2016.csv`.
 - Bản đã kiểm tra ngày 24/10/2026: 16.719 dòng × 16 cột.
 - Đây là dữ liệu bảng; cột năm phát hành không biến nó thành chuỗi doanh số hằng ngày.
-- Cần bổ sung mô tả cách nguồn thu thập, giới hạn bao phủ, giấy phép hiển thị trên
-  Kaggle và ngày tải trong phần giới thiệu. Chưa xác minh giấy phép để tái phân phối;
-  scaffold dẫn nguồn và tải từ Kaggle, không đưa CSV vào Git.
+- Bản mở rộng ghép doanh số VGChartz với thông tin Metacritic. Nguồn nêu giới hạn
+  bao phủ nền tảng và ghi giấy phép Unknown. Chương 00 và 01 dẫn nguồn trực tiếp
+  và ghi SHA-256 của CSV đã dùng. CSV gốc được tải về máy để chạy và nằm ngoài Git.
 
 ## Từ điển thuộc tính ban đầu
 
@@ -17,9 +17,9 @@
 | Name | Tên game; có thể lặp giữa các platform; kiểm tra trước khi chia tập |
 | Platform | Nền tảng, phân loại |
 | Year_of_Release | Năm phát hành, dạng số nhưng rời rạc |
-| Genre | Thể loại; có thể làm nhãn phân loại nếu chọn bài toán này |
+| Genre | Thể loại, dùng làm nhãn phân loại |
 | Publisher | Nhà phát hành; kiểm tra cardinality |
-| NA_Sales, EU_Sales, JP_Sales, Other_Sales | Số bản bán ở từng khu vực, đơn vị triệu bản; đối chiếu mô tả nguồn |
+| NA_Sales, EU_Sales, JP_Sales, Other_Sales | Số bản bán ở từng khu vực, đơn vị triệu bản |
 | Global_Sales | Số bản bán toàn cầu, đơn vị triệu bản; không phải doanh thu tiền tệ |
 | Critic_Score | Điểm chuyên gia, thang 0–100; thiếu nhiều |
 | Critic_Count | Số đánh giá chuyên gia |

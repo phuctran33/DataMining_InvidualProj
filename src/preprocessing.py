@@ -179,19 +179,22 @@ def outlier_effects(x, flags):
     return overlap, pd.DataFrame(results)
 
 
-def compare_scaling(x, y, groups):
-    numeric = x[NUMERIC].fillna(x[NUMERIC].median())
-    transformers = {
+def make_scalers(n_rows):
+    return {
         "Min-Max": MinMaxScaler(),
         "Z-score": StandardScaler(),
         "Robust": RobustScaler(),
         "Quantile uniform": QuantileTransformer(
-            n_quantiles=min(1000, len(x)), output_distribution="uniform",
+            n_quantiles=min(1000, n_rows), output_distribution="uniform",
             subsample=None, random_state=SEED,
         ),
     }
+
+
+def compare_scaling(x, y, groups):
+    numeric = x[NUMERIC].fillna(x[NUMERIC].median())
     views = {"Trước scale": numeric}
-    for name, scaler in transformers.items():
+    for name, scaler in make_scalers(len(x)).items():
         views[name] = pd.DataFrame(scaler.fit_transform(numeric), index=x.index, columns=NUMERIC)
     # Chọn một dòng ngẫu nhiên theo seed cho mỗi tên game để giảm lặp theo nhóm.
     unique_rows = groups.sample(frac=1, random_state=SEED).drop_duplicates().index
@@ -209,6 +212,27 @@ def compare_scaling(x, y, groups):
                 "Levene_p": result.pvalue,
             })
     return views, pd.DataFrame(summary)
+
+
+def scaling_cv(x, y, groups):
+    """Giữ nguyên cách chia, điền median, One-Hot và LR. Chỉ đổi scaler số."""
+    scores = []
+    iteration_limit = 250
+    for fold, (fit, valid) in enumerate(group_splits(y, groups), start=1):
+        train, validation = x.iloc[fit], x.iloc[valid]
+        ya, yb = y.iloc[fit], y.iloc[valid]
+        ca, cb, _ = categorical_matrices(train, validation, ya, "One-Hot")
+        for method, scaler in make_scalers(len(train)).items():
+            na, nb = numeric_matrices(train, validation, scaler=scaler)
+            model = logistic(max_iter=iteration_limit, solver="newton-cg")
+            model.fit(pd.concat([na, ca], axis=1), ya)
+            prediction = model.predict(pd.concat([nb, cb], axis=1))
+            scores.append({
+                "fold": fold, "method": method, "n_validation": len(yb),
+                "f1_macro": f1_score(yb, prediction, average="macro"),
+                "iterations": int(model.n_iter_.max()), "hit_limit": bool((model.n_iter_ >= iteration_limit).any()),
+            })
+    return pd.DataFrame(scores)
 
 
 def vif_details(matrix):

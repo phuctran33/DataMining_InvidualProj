@@ -2,34 +2,28 @@
 
 **Sinh viên:** Trần Thiên Phúc · **MSSV:** 24127506
 
-Đồ án cá nhân môn Khai thác dữ liệu và ứng dụng.
+Đồ án cá nhân môn Khai thác dữ liệu và ứng dụng, HCMUS.
 
-```{note}
-Các chương 00 đến 03 trình bày thiết kế, EDA, tiền xử lý và đánh giá dữ liệu bảng.
-Các chương 04 và 06 khảo sát và tiền xử lý văn bản AG News.
-Trang báo cáo tổng hợp kết quả của hai phần.
-```
+Nếu xóa tất cả game thiếu review thì tập dữ liệu còn lại có thay đổi nhiều không?
+Nếu hai bản tin nói cùng một việc bằng những từ khác nhau thì cách biểu diễn nào
+nhìn ra điểm giống nhau? Hai phần của đồ án lấy những câu hỏi này làm điểm bắt đầu.
 
-## Phạm vi
+- **Dữ liệu bảng.** Video Game Sales with Ratings có 16.719 bản ghi. Chương 01 xem
+  phân phối, tương quan và ô thiếu. Chương 02–03 thử các cách xử lý và đánh giá
+  bài toán phân loại thể loại game đã phát hành.
+- **Văn bản.** AG News cung cấp tin tiếng Anh theo bốn chủ đề. Chương 04 khảo sát
+  độ dài và tần suất từ. Chương 06 xem mỗi bước làm sạch tác động đến dữ liệu ra sao,
+  rồi so tokenization và cách biểu diễn.
 
-- **Phần (a):** dữ liệu bảng — Video Game Sales with Ratings từ Kaggle.
-- **Phần (b):** văn bản — AG News, dùng 14.000 tin tiếng Anh thuộc 4 chủ đề.
-- **Nguồn:** [repository cá nhân](https://github.com/phuctran33/DataMining_InvidualProj) và [đề đồ án](https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/).
-
-## Câu hỏi nghiên cứu
-
-1. Các cơ chế thiếu dữ liệu và ngoại lai ảnh hưởng thế nào đến lựa chọn tiền xử lý?
-2. Các chiến lược điền khuyết, chuẩn hóa, mã hóa và chọn đặc trưng khác nhau ra sao?
-3. Những thay đổi đó tác động thế nào đến chất lượng mô hình trên cùng thiết kế đánh giá?
-4. Làm sạch, tokenization và vector hóa tin tức ảnh hưởng thế nào đến vốn từ, OOV và chất lượng phân loại?
-
-Mỗi kỹ thuật đi từ lý thuyết và công thức đến code, kết quả số và nhận xét.
-Trang [báo cáo](report.md) đối chiếu kết quả của hai phần và nêu giới hạn.
+[Chương chuẩn bị dữ liệu](00_data_preparation.ipynb) giải thích cách lấy mẫu và
+chia tập. [Báo cáo](report.md) đặt các kết quả cạnh nhau để xem lựa chọn nào phù
+hợp với từng mục tiêu. [Repository](https://github.com/phuctran33/DataMining_InvidualProj)
+· [Đề đồ án](https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/).
 
 ## Thiết kế tái lập
 
 - Python 3.11, thư viện ghim trong `requirements-text.txt` và `requirements.txt`, seed mặc định 42.
-- Chương 00 tải hai nguồn công khai, kiểm tra điều kiện và ghi SHA-256 để đối chiếu.
+- Chương 00 tải hai nguồn công khai, kiểm tra điều kiện và lưu SHA-256 để đối chiếu dữ liệu.
 - Các notebook tự đọc dữ liệu từ file, không dựa vào biến của notebook trước.
 - Build thực thi lại code và dừng khi có lỗi runtime.
 - Dữ liệu gốc nằm ngoài Git; nguồn và cách tải có trong README và notebook 00.

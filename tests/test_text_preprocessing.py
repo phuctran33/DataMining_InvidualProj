@@ -12,9 +12,9 @@ class TextPreprocessingTests(unittest.TestCase):
     def test_cleaning_keeps_content_boundaries_and_numbers(self):
         raw = "  <b>Prices</b> @desk: #Market &#36;20! https://example.com/story. "
         clean = clean_text(raw)
-        self.assertEqual(clean, "prices market 20! .")
+        self.assertEqual(clean, "prices 20! .")
         self.assertEqual(clean_text(clean), clean)
-        self.assertEqual(whitespace(special(clean, keep_digits=False)), "prices market ! .")
+        self.assertEqual(whitespace(special(clean, keep_digits=False)), "prices ! .")
 
     def test_binary_mi_matches_independent_reference(self):
         counts = np.array([[2, 1, 0], [1, 0, 0], [0, 1, 0], [0, 0, 0]])

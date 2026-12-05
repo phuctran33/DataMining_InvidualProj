@@ -5,7 +5,7 @@
 | Họ tên | Trần Thiên Phúc |
 | MSSV | 24127506 |
 | GitHub repository | [phuctran33/DataMining_InvidualProj](https://github.com/phuctran33/DataMining_InvidualProj) |
-| Địa chỉ Jupyter Book sau khi bật Pages | [phuctran33.github.io/DataMining_InvidualProj](https://phuctran33.github.io/DataMining_InvidualProj/) |
+| Jupyter Book | [phuctran33.github.io/DataMining_InvidualProj](https://phuctran33.github.io/DataMining_InvidualProj/) |
 | Phần (a) | Dữ liệu bảng — Video Game Sales with Ratings |
 | Phần (b) | Văn bản — AG News, 14.000 mẫu và 4 nhãn |
 
@@ -13,15 +13,17 @@
 Sản phẩm nộp là **một link Jupyter Book trên GitHub Pages**, từ repository cá nhân
 chứa cả code và nguồn book. Cả phần (a) và phần (b) đều bắt buộc.
 
-**Trạng thái:** Phần bảng có [EDA](book/01_EDA_tabular.ipynb),
-[tiền xử lý](book/02_preprocessing_tabular.ipynb),
-[chọn và đánh giá đặc trưng](book/03_feature_selection_tabular.ipynb)
-và [thảo luận kết quả](book/report.md) bằng tiếng Việt.
-Bài toán hồi cứu phân loại Genre dùng 5-fold CV theo nhóm tên game và một tập test riêng.
-Phần văn bản dùng AG News và có [EDA](book/04_EDA_text.ipynb),
-[tiền xử lý và vector hóa](book/06_text_preprocessing.ipynb) cùng
-[thảo luận](book/report.md). Thực nghiệm dùng 12.000 tin train và 2.000 tin test,
-cân bằng bốn chủ đề sau khi lọc dữ liệu trùng.
+Phần bảng khảo sát dữ liệu bán game và thử dùng thông tin đã có sau phát hành
+để đoán thể loại. Các chương [EDA](book/01_EDA_tabular.ipynb),
+[tiền xử lý](book/02_preprocessing_tabular.ipynb) và
+[chọn đặc trưng](book/03_feature_selection_tabular.ipynb) giải thích các bước
+từ đọc CSV đến chấm điểm trên test. Cross-validation chia theo nhóm tên game.
+
+Phần văn bản dùng AG News để so sánh cách làm sạch, tách từ và biểu diễn tin.
+Sau khi lọc trùng, bài lấy 12.000 tin train và 2.000 tin test, cân bằng bốn
+chủ đề. Xem [EDA văn bản](book/04_EDA_text.ipynb),
+[tiền xử lý và vector hóa](book/06_text_preprocessing.ipynb) và
+[báo cáo tổng hợp](book/report.md).
 
 ## Cấu trúc
 
@@ -145,7 +147,8 @@ Có thể chạy **Run All** riêng từng chương. Các notebook tự đọc d
 thiết kế thí nghiệm. Kết quả chương 02 và 03 được xuất vào
 `outputs/tables/preprocessing_*`, `outputs/tables/features_*` và các file tương ứng
 trong `outputs/figures/`. File `features_split_membership.csv` ghi nhóm, tập và fold
-theo chỉ mục dòng CSV. Hai chương có thể mất vài phút do kNN imputation, MICE và CV.
+theo chỉ mục dòng CSV. Hai chương có thể mất vài phút do điền khuyết,
+so sánh scaler và chạy CV.
 
 Chạy riêng EDA và lưu outputs vào notebook để đọc trong IDE:
 

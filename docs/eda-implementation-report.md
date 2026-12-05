@@ -30,7 +30,7 @@ tự động được gán một cận số nếu chưa tính riêng.
 - tests/test_eda_statistics.py và fixture airquality: kiểm chứng độc lập thống kê.
 - scripts/run_eda.py: thực thi notebook, lưu outputs và đặt cache trong project.
 - README, index, mục lục, tài liệu tham khảo, checklist và hướng dẫn đọc code cập nhật.
-  scripts/check_template.py nhận cả notebook ở book/ và thư mục con.
+  scripts/check_template.py kiểm tra notebook đặt trực tiếp trong book/ và mục lục.
 - Workflow thêm unittest trước build. Requirements giữ nguyên phiên bản thư viện;
   không thêm dependency thống kê ngoài danh sách đề cho phép.
 

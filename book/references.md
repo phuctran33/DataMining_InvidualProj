@@ -1,12 +1,10 @@
 # Tài liệu tham khảo
 
-Ghi rõ tài liệu, phương pháp, đoạn code hoặc mô hình đã tham khảo và vị trí sử dụng.
-
 1. CS Teaching Assistants, HCMUS. [Đề đồ án tiền xử lý dữ liệu](https://hcmus-cs-ta.github.io/lab-book/data-mining/projects/preprocessing/).
 2. Rush Kirubi (`rush4ratio`). [Video Game Sales with Ratings](https://www.kaggle.com/datasets/rush4ratio/video-game-sales-with-ratings). Kaggle. Ngày truy cập: 24/10/2026.
 3. Jupyter Book. [Tài liệu phiên bản 1](https://jupyter-book.readthedocs.io/v1/intro.html) và [GitHub Pages](https://jupyter-book.readthedocs.io/v1/publish/gh-pages.html).
 4. Little, R. J. A. (1988). [A Test of Missing Completely at Random for Multivariate Data with Missing Values](https://doi.org/10.1080/01621459.1988.10478722). JASA, 83(404), 1198–1202. Nguồn công thức thống kê và bậc tự do ở mục 5.4 của EDA.
-5. Heiss, A. và nhóm naniar. [mcar_test](https://naniar.njtierney.com/reference/mcar_test.html) và [mã nguồn](https://github.com/njtierney/naniar/blob/master/R/mcar-test.R). Đối chiếu cách cộng thống kê từng pattern và kết quả airquality công bố. Hiện thực Python tại src/mcar.py tự viết, ước lượng ML bằng EM.
+5. Andrew Heiss. [mcar_test trong naniar](https://naniar.njtierney.com/reference/mcar_test.html) và [mã nguồn](https://github.com/njtierney/naniar/blob/master/R/mcar-test.R). Dùng kết quả airquality để đối chiếu bản cài Python tại `src/mcar.py`.
 6. SciPy 1.15.2. [Shapiro–Wilk](https://docs.scipy.org/doc/scipy-1.15.2/reference/generated/scipy.stats.shapiro.html), [D’Agostino–Pearson](https://docs.scipy.org/doc/scipy-1.15.2/reference/generated/scipy.stats.normaltest.html), [Q–Q plot](https://docs.scipy.org/doc/scipy-1.15.2/reference/generated/scipy.stats.probplot.html). Sử dụng tại mục 3.
 7. pandas 2.2.3. [DataFrame.corr](https://pandas.pydata.org/pandas-docs/version/2.2.3/reference/api/pandas.DataFrame.corr.html), [skew](https://pandas.pydata.org/pandas-docs/version/2.2.3/reference/api/pandas.DataFrame.skew.html), [kurt](https://pandas.pydata.org/pandas-docs/version/2.2.3/reference/api/pandas.DataFrame.kurt.html). Thống kê mô tả và pairwise correlation.
 8. missingno. [Tài liệu và mã nguồn](https://github.com/ResidentMario/missingno). Ma trận thiếu mục 5.2.
@@ -22,10 +20,10 @@ Ghi rõ tài liệu, phương pháp, đoạn code hoặc mô hình đã tham kh�
 18. Hugging Face. [Tokenizers components](https://huggingface.co/docs/tokenizers/components). Bộ tách ByteLevel và mô hình BPE trong chương 06.
 19. Mikolov, T. và cộng sự (2013). [Distributed Representations of Words and Phrases and their Compositionality](https://papers.nips.cc/paper_files/paper/2013/hash/9aa42b31882ec039965f3c4923ce9018b-Abstract.html). Công thức Word2Vec skip-gram với negative sampling dùng trong chương 06.
 20. Sentence Transformers. [Model card all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2). Chương 06 dùng encoder tiền huấn luyện và tokenizer từ revision cố định, thực thi CPU.
+21. scikit-learn 1.6. [Logistic Regression](https://scikit-learn.org/1.6/modules/generated/sklearn.linear_model.LogisticRegression.html). Chương 02 dùng Newton-CG chung cho bốn scaler trong phép so sánh bổ sung.
 
 ## Ghi nhận hỗ trợ
 
-Có sử dụng Codex để hỗ trợ viết code, tổ chức notebook và diễn giải ban đầu ở cả hai phần.
-Các kiểm chứng tính toán được ghi tại tests/ và báo cáo triển khai. Sinh viên sẽ tự
-đọc, chạy lại và rà soát cách giải thích; việc có kết quả chạy không thay thế trách
-nhiệm hiểu và trình bày được phương pháp khi vấn đáp.
+Codex hỗ trợ viết code, sắp xếp notebook và biên tập lời giải thích ở cả hai
+phần. Các bản notebook hiển thị kết quả do code sinh. Bộ kiểm thử trong
+`tests/` giúp kiểm tra lại các bước tính chính.
